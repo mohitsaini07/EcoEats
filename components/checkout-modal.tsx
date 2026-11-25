@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   IconClock,
   IconShieldCheck,
@@ -25,6 +26,7 @@ export function CheckoutModal({
   cart,
   onOrderSuccess,
 }: CheckoutModalProps) {
+  const router = useRouter();
   const [step, setStep] = useState<"review" | "processing" | "confirmed">(
     "review",
   );
@@ -128,7 +130,7 @@ export function CheckoutModal({
         </div>
 
         {/* Progress indicator */}
-        <div className="relative flex items-center gap-2 px-6 pt-5 sm:px-8">
+        <div className="relative flex items-center justify-center gap-2 px-6 pt-5 sm:px-8">
           {[
             { label: "Review", value: "review" },
             { label: "Payment", value: "processing" },
@@ -460,7 +462,7 @@ export function CheckoutModal({
                 type="button"
                 onClick={handlePayAndConfirm}
                 disabled={isExpired}
-                className="group flex-[2] inline-flex items-center justify-center gap-2 rounded-xl bg-[#285B39] px-4 py-3 text-xs font-extrabold text-white shadow-[0_5px_15px_rgba(40,91,57,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E492E] hover:shadow-[0_8px_20px_rgba(40,91,57,0.25)] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-[#A6B5A7] disabled:shadow-none"
+                className="group flex-2 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-[#285B39] px-4 py-3 text-xs font-extrabold text-white shadow-[0_5px_15px_rgba(40,91,57,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E492E] hover:shadow-[0_8px_20px_rgba(40,91,57,0.25)] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-[#A6B5A7] disabled:shadow-none"
               >
                 {isExpired ? (
                   "Reservation expired"
@@ -486,8 +488,11 @@ export function CheckoutModal({
           {step === "confirmed" && (
             <button
               type="button"
-              onClick={onClose}
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#285B39] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_5px_15px_rgba(40,91,57,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E492E] hover:shadow-lg active:scale-[0.98]"
+              onClick={() => {
+                onClose();
+                router.push("/marketplace/orders");
+              }}
+              className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#285B39] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_5px_15px_rgba(40,91,57,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E492E] hover:shadow-lg active:scale-[0.98]"
             >
               Done & View Order
               <span className="transition-transform duration-200 group-hover:translate-x-1">

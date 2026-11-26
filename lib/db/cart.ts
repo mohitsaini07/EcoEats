@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { sql } from "@/lib/db/client";
 import type { ActiveCart, CartItem, FoodListing } from "@/lib/types/marketplace";
 import { formatPickupTime } from "@/lib/db/listings";
@@ -39,10 +40,10 @@ function normalizeCategory(cat: string): "Bakery" | "Meals" | "Cafe" | "Dessert"
 /**
  * Fetch the customer's active cart and its items from Supabase.
  */
-export async function getCustomerActiveCart(
+export const getCustomerActiveCart = cache(async (
   userId: string,
   tx?: SqlOrTx
-): Promise<ActiveCart | null> {
+): Promise<ActiveCart | null> => {
   const db = tx ?? sql;
 
   try {
@@ -154,7 +155,7 @@ export async function getCustomerActiveCart(
     console.error("Failed to fetch customer active cart:", error);
     return null;
   }
-}
+});
 
 /**
  * Add an item to the customer's active cart.

@@ -76,6 +76,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
             <>
               <Link
                 href="/admin"
+                prefetch={true}
                 className={`eco-nav-link ${pathname === "/admin" ? "active" : ""}`}
                 aria-current={pathname === "/admin" ? "page" : undefined}
               >
@@ -83,6 +84,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
               </Link>
               <Link
                 href="/manager"
+                prefetch={true}
                 className={`eco-nav-link ${pathname === "/manager" ? "active" : ""}`}
                 aria-current={pathname === "/manager" ? "page" : undefined}
               >
@@ -90,6 +92,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
               </Link>
               <Link
                 href="/marketplace"
+                prefetch={true}
                 className={`eco-nav-link ${pathname.startsWith("/marketplace") ? "active" : ""}`}
                 aria-current={pathname.startsWith("/marketplace") ? "page" : undefined}
               >
@@ -100,6 +103,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
             <>
               <Link
                 href="/manager"
+                prefetch={true}
                 className={`eco-nav-link ${
                   pathname === "/manager" && managerSection === "dashboard" ? "active" : ""
                 }`}
@@ -111,6 +115,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
               </Link>
               <Link
                 href="/manager#listings"
+                prefetch={true}
                 className={`eco-nav-link ${
                   pathname === "/manager" && managerSection === "listings" ? "active" : ""
                 }`}
@@ -122,6 +127,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
               </Link>
               <Link
                 href="/manager#pickups"
+                prefetch={true}
                 className={`eco-nav-link ${
                   pathname === "/manager" && managerSection === "pickups" ? "active" : ""
                 }`}
@@ -136,6 +142,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
             <>
               <Link
                 href="/marketplace"
+                prefetch={true}
                 className={`eco-nav-link ${pathname === "/marketplace" ? "active" : ""}`}
                 aria-current={pathname === "/marketplace" ? "page" : undefined}
               >
@@ -143,6 +150,7 @@ export function AppHeader({ user }: { user: CurrentUser }) {
               </Link>
               <Link
                 href="/marketplace/orders"
+                prefetch={true}
                 className={`eco-nav-link ${pathname === "/marketplace/orders" ? "active" : ""}`}
                 aria-current={pathname === "/marketplace/orders" ? "page" : undefined}
               >

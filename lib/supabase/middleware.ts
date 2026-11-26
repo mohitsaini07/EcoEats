@@ -3,6 +3,51 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 
 export async function updateSession(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Auth pages (login, signup, forgot-password)
+  const isAuthPage =
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname === "/forgot-password";
+
+  // Protected application routes
+  const isProtectedRoute =
+    pathname.startsWith("/marketplace") ||
+    pathname.startsWith("/manager") ||
+    pathname.startsWith("/partner") ||
+    pathname.startsWith("/admin") ||
+    pathname === "/app" ||
+    pathname.startsWith("/app/");
+
+  // Fast check: verify if any Supabase session cookies exist
+  const allCookies = request.cookies.getAll();
+  const hasSessionCookie = allCookies.some(
+    (c) =>
+      c.name.startsWith("sb-") ||
+      c.name.includes("auth-token") ||
+      c.name.includes("supabase")
+  );
+
+  // 1. Fast redirect for unauthenticated users accessing protected routes without waiting for network
+  if (!hasSessionCookie && isProtectedRoute) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/login";
+    if (pathname.startsWith("/")) {
+      redirectUrl.searchParams.set("redirectTo", pathname);
+    }
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  // 2. Fast pass-through for public routes without session cookies (skip redundant remote auth calls)
+  if (!hasSessionCookie && !isAuthPage) {
+    return NextResponse.next({
+      request: {
+        headers: request.headers,
+      },
+    });
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,
@@ -32,33 +77,15 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // IMPORTANT: Always call getUser() so the auth token is validated and refreshed
+  // Call getUser() so the auth token is validated and refreshed
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const pathname = request.nextUrl.pathname;
-
-  // Auth pages (login, signup, forgot-password)
-  const isAuthPage =
-    pathname === "/login" ||
-    pathname === "/signup" ||
-    pathname === "/forgot-password";
-
-  // Protected application routes
-  const isProtectedRoute =
-    pathname.startsWith("/marketplace") ||
-    pathname.startsWith("/manager") ||
-    pathname.startsWith("/partner") ||
-    pathname.startsWith("/admin") ||
-    pathname === "/app" ||
-    pathname.startsWith("/app/");
 
   // 1. Unauthenticated users trying to access protected routes -> redirect to /login
   if (!user && isProtectedRoute) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
-    // Sanitize redirect target to relative path only (prevent open redirects)
     if (pathname.startsWith("/")) {
       redirectUrl.searchParams.set("redirectTo", pathname);
     }

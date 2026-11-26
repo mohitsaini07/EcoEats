@@ -87,8 +87,8 @@ export function Footer() {
                   Explore
                 </h3>
                 <ul className="mt-5 space-y-3.5 text-sm font-medium text-white/65">
-                  <li><Link href="/" className="transition-colors hover:text-white">Home</Link></li>
-                  <li><Link href="/marketplace" className="transition-colors hover:text-white">Today&apos;s food</Link></li>
+                  <li><Link href="/" prefetch={true} className="transition-colors hover:text-white">Home</Link></li>
+                  <li><Link href="/marketplace" prefetch={true} className="transition-colors hover:text-white">Today&apos;s food</Link></li>
                   <li><Link href="/#how-it-works" className="transition-colors hover:text-white">How it works</Link></li>
                 </ul>
               </div>
@@ -98,9 +98,9 @@ export function Footer() {
                   Get involved
                 </h3>
                 <ul className="mt-5 space-y-3.5 text-sm font-medium text-white/65">
-                  <li><Link href="/signup" className="transition-colors hover:text-white">Join EcoEats</Link></li>
-                  <li><Link href="/login" className="transition-colors hover:text-white">Restaurant sign in</Link></li>
-                  <li><Link href="/marketplace" className="transition-colors hover:text-white">Explore nearby deals</Link></li>
+                  <li><Link href="/signup" prefetch={true} className="transition-colors hover:text-white">Join EcoEats</Link></li>
+                  <li><Link href="/login" prefetch={true} className="transition-colors hover:text-white">Restaurant sign in</Link></li>
+                  <li><Link href="/marketplace" prefetch={true} className="transition-colors hover:text-white">Explore nearby deals</Link></li>
                 </ul>
               </div>
             </div>

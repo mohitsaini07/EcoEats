@@ -179,12 +179,14 @@ export function CustomerOrdersView({
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/login?redirect=/marketplace/orders"
+              prefetch={true}
               className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#246B3F] px-7 py-3 text-sm font-semibold text-white shadow-[0_7px_18px_rgba(36,107,63,0.18)] transition hover:bg-[#1C5934] sm:w-auto"
             >
               Sign in to view orders
             </Link>
             <Link
               href="/marketplace"
+              prefetch={true}
               className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#D5DDD2] bg-white px-7 py-3 text-sm font-semibold text-[#304435] transition hover:bg-[#F4F7F2] sm:w-auto"
             >
               Explore marketplace
@@ -232,6 +234,7 @@ export function CustomerOrdersView({
 
             <Link
               href="/marketplace"
+              prefetch={true}
               className="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-[#246B3F] px-5 py-3 text-sm font-semibold text-white shadow-[0_7px_18px_rgba(36,107,63,0.16)] transition hover:-translate-y-0.5 hover:bg-[#1C5934] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#246B3F]/20"
             >
               <IconShoppingBag size={16} />
@@ -363,6 +366,7 @@ export function CustomerOrdersView({
                   </p>
                   <Link
                     href="/marketplace"
+                    prefetch={true}
                     className="mt-6 inline-flex items-center justify-center rounded-full bg-[#246B3F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1C5934]"
                   >
                     Explore nearby food
@@ -661,6 +665,7 @@ export function CustomerOrdersView({
                   </p>
                   <Link
                     href="/marketplace"
+                    prefetch={true}
                     className="mt-6 inline-flex rounded-full bg-[#246B3F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1C5934]"
                   >
                     Explore food nearby
@@ -783,6 +788,7 @@ export function CustomerOrdersView({
           </div>
           <Link
             href="/marketplace"
+            prefetch={true}
             className="shrink-0 text-xs font-bold text-[#286A41] underline-offset-4 hover:underline"
           >
             Discover more deals

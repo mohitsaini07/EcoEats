@@ -17,8 +17,10 @@ import { Footer } from "@/components/footer";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const user = await getCurrentUser();
-  const dbListings = await getActiveFoodListings().catch(() => []);
+  const [user, dbListings] = await Promise.all([
+    getCurrentUser(),
+    getActiveFoodListings().catch(() => []),
+  ]);
   const listings = dbListings.length > 0 ? dbListings : SAMPLE_LISTINGS;
 
   return (
@@ -54,6 +56,7 @@ export default async function Home() {
                           ? "/manager"
                           : "/marketplace"
                       }
+                      prefetch={true}
                       className="eco-button eco-button-hero motion-interactive-pill"
                     >
                       Go to{" "}
@@ -63,17 +66,23 @@ export default async function Home() {
                       <IconArrowRight size={18} />
                     </Link>
                     <Link
-                      href="/login"
+                      href={
+                        user.role === "RESTAURANT_MANAGER"
+                          ? "/manager"
+                          : "/marketplace"
+                      }
+                      prefetch={true}
                       className="eco-button eco-button-hero-quiet motion-interactive-pill inline-flex items-center gap-2"
                     >
                       <span className="size-2 rounded-full bg-[#4ADE80] animate-pulse" />
-                      <span>Already logged in</span>
+                      <span>Explore food</span>
                     </Link>
                   </>
                 ) : (
                   <>
                     <Link
-                      href="/signup"
+                      href="/marketplace"
+                      prefetch={true}
                       className="eco-button eco-button-hero motion-interactive-pill"
                     >
                       Find food nearby <IconArrowRight size={18} />
@@ -499,7 +508,7 @@ export default async function Home() {
                   </p>
 
                   <div className="eco-trust-action">
-                    <Link href="/marketplace" className="eco-button-trust-cta">
+                    <Link href="/marketplace" prefetch={true} className="eco-button-trust-cta">
                       <svg
                         width="17"
                         height="17"
@@ -575,6 +584,7 @@ export default async function Home() {
 
               <Link
                 href="/marketplace"
+                prefetch={true}
                 className="group inline-flex w-fit items-center gap-2 rounded-full border border-[#C9D9CA] bg-white/80 px-5 py-3 text-sm font-bold text-[#245537] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#285B3B] hover:bg-[#285B3B] hover:text-white hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6D9B76]/25 motion-interactive-pill"
               >
                 Browse marketplace

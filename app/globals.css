@@ -50,6 +50,19 @@
 
 /* Design Tokens - EcoEats Organic Biophilic & Culinary Marketplace */
 :root {
+  /* Fast touch interactions without 300ms mobile tap delay */
+  --touch-action: manipulation;
+}
+
+a,
+button,
+[role="button"],
+input,
+select {
+  touch-action: manipulation;
+}
+
+:root {
   /* Primitives */
   --eco-ink-950: #141d17;
   --eco-ink-900: #1c2820;

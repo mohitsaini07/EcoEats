@@ -75,6 +75,7 @@ export function CheckoutModal({
       setPickupCode(generatedCode);
       setOrderId(confirmedOrderId);
       setStep("confirmed");
+      router.prefetch("/marketplace/orders");
       onOrderSuccess(confirmedOrderId);
     } catch (err) {
       console.error("Payment confirmation failed:", err);
@@ -371,7 +372,7 @@ export function CheckoutModal({
               </div>
 
               {/* Pickup code */}
-              <div className="relative overflow-hidden rounded-[24px] border border-[#CFE2CE] bg-gradient-to-br from-[#F0F7ED] to-[#E4F0E1] p-6 shadow-[0_8px_30px_rgba(40,90,50,0.07)]">
+              <div className="relative overflow-hidden rounded-3xl border border-[#CFE2CE] bg-linear-to-br from-[#F0F7ED] to-[#E4F0E1] p-6 shadow-[0_8px_30px_rgba(40,90,50,0.07)]">
                 <div className="absolute -right-10 -top-10 size-32 rounded-full bg-white/50 blur-2xl" />
                 <div className="absolute -bottom-12 -left-8 size-32 rounded-full bg-[#BFDDBD]/30 blur-2xl" />
 

@@ -163,25 +163,42 @@ export function LandingNav({ user }: { user?: CurrentUser | null } = {}) {
         </nav>
         {user ? (
           <Link
-            href="/login"
-            aria-label="Sign in"
-            className="group inline-flex items-center gap-2 pr-4 rounded-full text-black"
+            href={
+              user.role === "RESTAURANT_MANAGER"
+                ? "/manager"
+                : user.role === "ADMIN"
+                ? "/admin"
+                : "/marketplace"
+            }
+            prefetch={true}
+            aria-label="Open your portal"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#D5E5D7] bg-[#EAF5EA] px-4 py-2 text-xs font-bold text-[#246B3F] shadow-sm transition hover:bg-[#D9EEDC] motion-interactive-pill"
           >
             <IconUser
-              size={20}
-              className="transition-transform duration-200 group-hover:scale-105"
+              size={15}
+              className="transition-transform duration-200 group-hover:scale-110"
             />
+            <span>
+              {user.role === "RESTAURANT_MANAGER"
+                ? "Kitchen Portal"
+                : user.role === "ADMIN"
+                ? "Admin Portal"
+                : "Explore Food"}
+            </span>
+            <IconArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         ) : (
           <div className="flex items-center gap-2">
             <Link
               href="/login"
+              prefetch={true}
               className="rounded-full px-6 py-3 text-sm font-semibold text-[#31513D] transition hover:bg-[#EEF5ED] motion-interactive-pill hidden sm:inline-block"
             >
               Sign in
             </Link>
             <Link
               href="/signup"
+              prefetch={true}
               className="eco-button eco-button-hero motion-interactive-pill"
             >
               Register <IconArrowRight size={16} />

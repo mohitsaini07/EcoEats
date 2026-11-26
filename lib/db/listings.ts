@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { sql } from "@/lib/db/client";
 import type { FoodListing } from "@/lib/types/marketplace";
 
@@ -134,7 +135,7 @@ function mapRowToListing(row: any): FoodListing {
 /**
  * Fetch all active food listings for customer discovery.
  */
-export async function getActiveFoodListings(): Promise<FoodListing[]> {
+export const getActiveFoodListings = cache(async (): Promise<FoodListing[]> => {
   try {
     const rows = await sql`
       SELECT 
@@ -167,12 +168,12 @@ export async function getActiveFoodListings(): Promise<FoodListing[]> {
     console.error("Failed to fetch active food listings:", error);
     return [];
   }
-}
+});
 
 /**
  * Fetch the kitchen manager's dashboard data (restaurant info, their food listings, and pickup orders).
  */
-export async function getManagerDashboardData(managerId: string) {
+export const getManagerDashboardData = cache(async (managerId: string) => {
   try {
     // 1. Fetch or create manager's restaurant
     let [restaurant] = await sql`
@@ -344,7 +345,7 @@ export async function getManagerDashboardData(managerId: string) {
       },
     };
   }
-}
+});
 
 /**
  * Verify a customer pickup code for the manager's restaurant.

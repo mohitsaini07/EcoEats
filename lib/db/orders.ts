@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { sql } from "@/lib/db/client";
 
 export type CustomerOrderItem = {
@@ -155,7 +156,7 @@ type RawOrderItemJson = {
  * Includes all order items, associated food listing info (name, image_url),
  * restaurant info, and payment records.
  */
-export async function getCustomerOrders(userId: string): Promise<CustomerOrder[]> {
+export const getCustomerOrders = cache(async (userId: string): Promise<CustomerOrder[]> => {
   try {
     const rawRows = await sql`
       SELECT 
@@ -266,4 +267,4 @@ export async function getCustomerOrders(userId: string): Promise<CustomerOrder[]
     console.error("Error fetching customer orders:", error);
     throw error;
   }
-}
+});

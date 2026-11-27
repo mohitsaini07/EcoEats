@@ -21,7 +21,7 @@ export default async function Home() {
     getCurrentUser(),
     getActiveFoodListings().catch(() => []),
   ]);
-  const listings = dbListings.length > 0 ? dbListings : SAMPLE_LISTINGS;
+  const listings = (dbListings.length > 0 ? dbListings : SAMPLE_LISTINGS).slice(0, 3);
 
   return (
     <div className="eco-page">
@@ -636,7 +636,7 @@ export default async function Home() {
                             loading="lazy"
                             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#102719]/45 via-transparent to-[#102719]/5" />
+                          <div className="absolute inset-0 bg-linear-to-t from-[#102719]/45 via-transparent to-[#102719]/5" />
 
                           <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#285B3B] shadow-sm backdrop-blur">
                             {listing.category}
@@ -666,7 +666,7 @@ export default async function Home() {
                       </Link>
 
                       <div className="p-5 sm:p-6">
-                        <div className="flex min-h-[3.25rem] items-start justify-between gap-3">
+                        <div className="flex min-h-13 items-start justify-between gap-3">
                           <div className="min-w-0">
                             <h3 className="line-clamp-2 text-lg font-extrabold leading-snug tracking-[-0.02em] text-[#1C3525] transition-colors group-hover:text-[#356B45]">
                               {listing.title}

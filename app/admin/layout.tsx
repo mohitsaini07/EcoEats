@@ -1,18 +1,17 @@
+import { Suspense, type ReactNode } from "react";
+import { AuthenticatedHeader } from "@/components/authenticated-header";
+import { HeaderPlaceholder } from "@/components/header-placeholder";
 
-import type { ReactNode } from "react";
-import { AppHeader } from "@/components/app-header";
-import { requireRole } from "@/lib/auth/session";
-
-export default async function AdminLayout({
+export default function AdminLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const user = await requireRole("ADMIN");
-
   return (
     <div className="min-h-screen bg-[#F6F7F2] text-[#1C3025]">
-      <AppHeader user={user} />
+      <Suspense fallback={<HeaderPlaceholder />}>
+        <AuthenticatedHeader allowedRoles={["ADMIN"]} />
+      </Suspense>
       {children}
     </div>
   );

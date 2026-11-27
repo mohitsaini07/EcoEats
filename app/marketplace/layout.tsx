@@ -1,15 +1,17 @@
-import type { ReactNode } from "react";
-import { AppHeader } from "@/components/app-header";
-import { requireRole } from "@/lib/auth/session";
-export default async function MarketplaceLayout({
+import { Suspense, type ReactNode } from "react";
+import { AuthenticatedHeader } from "@/components/authenticated-header";
+import { HeaderPlaceholder } from "@/components/header-placeholder";
+
+export default function MarketplaceLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const user = await requireRole("CUSTOMER", "ADMIN");
   return (
-    <div className="min-h-screen bg-slate-50">
-      <AppHeader user={user} />
+    <div className="min-h-screen bg-[#FBFAF5]">
+      <Suspense fallback={<HeaderPlaceholder />}>
+        <AuthenticatedHeader allowedRoles={["CUSTOMER", "ADMIN"]} />
+      </Suspense>
       {children}
     </div>
   );
